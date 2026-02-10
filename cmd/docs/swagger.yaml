@@ -1,0 +1,4494 @@
+definitions:
+  models.ActivePlanResourceResponse:
+    properties:
+      current:
+        type: number
+      total:
+        type: number
+    type: object
+  models.ActivePlanResponse:
+    properties:
+      created_at:
+        type: string
+      currency:
+        type: string
+      expires_at:
+        type: string
+      id:
+        type: string
+      overspend_left:
+        type: number
+      plan_id:
+        type: string
+      resources:
+        additionalProperties:
+          $ref: '#/definitions/models.ActivePlanResourceResponse'
+        type: object
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.ApplyPlanToUserRequest:
+    properties:
+      plan_id:
+        type: string
+      resources:
+        additionalProperties:
+          type: integer
+        type: object
+    type: object
+  models.BaseIntegrationEmailSenderCreateRequest:
+    properties:
+      imap_host:
+        description: ImapHost - имя хоста или IP-адрес IMAP-сервера
+        type: string
+      imap_password:
+        description: ImapPassword - пароль для аутентификации IMAP
+        type: string
+      imap_port:
+        description: ImapPort - номер порта IMAP-сервера
+        type: integer
+      imap_username:
+        description: ImapUsername - имя пользователя для аутентификации IMAP
+        type: string
+      name:
+        description: Name - определяемое пользователем имя для интеграции для легкой
+          идентификации в UI
+        type: string
+      smtp_host:
+        description: SmtpHost - имя хоста или IP-адрес SMTP-сервера
+        type: string
+      smtp_password:
+        description: SmtpPassword - пароль для аутентификации SMTP
+        type: string
+      smtp_port:
+        description: SmtpPort - номер порта SMTP-сервера
+        type: integer
+      smtp_start_tls:
+        description: SmtpStartTLS указывает, следует ли использовать команду STARTTLS
+        type: boolean
+      smtp_username:
+        description: SmtpUsername - имя пользователя для аутентификации SMTP
+        type: string
+      user_id:
+        description: UserID - идентификатор пользователя, которому принадлежит эта
+          интеграция
+        type: string
+    required:
+    - imap_host
+    - imap_password
+    - imap_port
+    - imap_username
+    - name
+    - smtp_host
+    - smtp_password
+    - smtp_port
+    - smtp_username
+    - user_id
+    type: object
+  models.BaseIntegrationEmailSenderEditRequest:
+    properties:
+      imap_host:
+        description: ImapHost - имя хоста или IP-адрес IMAP-сервера
+        type: string
+      imap_password:
+        description: ImapPassword - пароль для аутентификации IMAP
+        type: string
+      imap_port:
+        description: ImapPort - номер порта IMAP-сервера
+        type: integer
+      imap_username:
+        description: ImapUsername - имя пользователя для аутентификации IMAP
+        type: string
+      name:
+        description: Name - определяемое пользователем имя для интеграции.
+        type: string
+      smtp_host:
+        description: SmtpHost - имя хоста или IP-адрес SMTP-сервера
+        type: string
+      smtp_password:
+        description: SmtpPassword - пароль для аутентификации SMTP
+        type: string
+      smtp_port:
+        description: SmtpPort - номер порта SMTP-сервера
+        type: integer
+      smtp_start_tls:
+        description: SmtpStartTLS указывает, следует ли использовать команду STARTTLS
+        type: boolean
+      smtp_username:
+        description: SmtpUsername - имя пользователя для аутентификации SMTP
+        type: string
+    type: object
+  models.BaseIntegrationEmailSenderResponse:
+    properties:
+      base_integration_type:
+        type: string
+      created_at:
+        default: "1970-01-01T00:00:00Z"
+        type: string
+      deleted_at:
+        default: "1970-01-01T00:00:00Z"
+        type: string
+      id:
+        default: 00000000-0000-0000-0000-000000000000
+        type: string
+      imap_host:
+        description: ImapHost - имя хоста или IP-адрес IMAP-сервера
+        type: string
+      imap_password:
+        description: ImapPassword - пароль для аутентификации IMAP. Включен для внутреннего
+          межсервисного взаимодействия
+        type: string
+      imap_port:
+        description: ImapPort - номер порта IMAP-сервера
+        type: integer
+      imap_username:
+        description: ImapUsername - имя пользователя для аутентификации IMAP
+        type: string
+      name:
+        type: string
+      smtp_host:
+        description: SmtpHost - имя хоста или IP-адрес SMTP-сервера
+        type: string
+      smtp_password:
+        description: SmtpPassword - пароль для аутентификации SMTP. Включен для внутреннего
+          межсервисного взаимодействия
+        type: string
+      smtp_port:
+        description: SmtpPort - номер порта SMTP-сервера
+        type: integer
+      smtp_start_tls:
+        description: SmtpStartTLS указывает, включен ли STARTTLS
+        type: boolean
+      smtp_username:
+        description: SmtpUsername - имя пользователя для аутентификации SMTP
+        type: string
+      updated_at:
+        default: "1970-01-01T00:00:00Z"
+        type: string
+      user_id:
+        default: 00000000-0000-0000-0000-000000000000
+        type: string
+    type: object
+  models.BaseIntegrationResponse:
+    properties:
+      base_integration_type:
+        type: string
+      created_at:
+        default: "1970-01-01T00:00:00Z"
+        type: string
+      deleted_at:
+        default: "1970-01-01T00:00:00Z"
+        type: string
+      id:
+        default: 00000000-0000-0000-0000-000000000000
+        type: string
+      name:
+        type: string
+      updated_at:
+        default: "1970-01-01T00:00:00Z"
+        type: string
+      user_id:
+        default: 00000000-0000-0000-0000-000000000000
+        type: string
+    type: object
+  models.BaseIntegrationTelegramBotCreateRequest:
+    properties:
+      name:
+        type: string
+      token:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.BaseIntegrationTelegramBotResponse:
+    properties:
+      token:
+        type: string
+    type: object
+  models.BaseIntegrationTelegramUserbotCreateRequest:
+    properties:
+      integration_status:
+        type: string
+      name:
+        type: string
+      session_data:
+        type: string
+      session_id:
+        type: string
+      user_id:
+        default: 00000000-0000-0000-0000-000000000000
+        type: string
+    type: object
+  models.BaseIntegrationTelegramUserbotDeleteRequest:
+    properties:
+      session_id:
+        type: string
+    type: object
+  models.BaseIntegrationTelegramUserbotEditRequest:
+    properties:
+      integration_status:
+        type: string
+      session_data:
+        type: string
+      session_id:
+        type: string
+    type: object
+  models.BaseIntegrationTelegramUserbotResponse:
+    properties:
+      base_integration_id:
+        type: string
+      base_integration_type:
+        type: string
+      integration_status:
+        type: string
+      session_data:
+        type: string
+      session_id:
+        type: string
+    type: object
+  models.BaseIntegrationTelephoneCreateRequest:
+    properties:
+      from_domain:
+        type: string
+      from_user:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        type: string
+      password:
+        type: string
+      port:
+        type: integer
+      proxy:
+        type: string
+      user_id:
+        type: string
+      username:
+        type: string
+    type: object
+  models.BaseIntegrationTelephoneEditRequest:
+    properties:
+      from_domain:
+        type: string
+      from_user:
+        type: string
+      is_active:
+        type: boolean
+      password:
+        type: string
+      port:
+        type: integer
+      proxy:
+        type: string
+      username:
+        type: string
+    type: object
+  models.BaseIntegrationTelephoneResponse:
+    properties:
+      base_integration_id:
+        type: string
+      from_domain:
+        type: string
+      from_user:
+        type: string
+      is_active:
+        type: boolean
+      password:
+        type: string
+      port:
+        type: integer
+      proxy:
+        type: string
+      username:
+        type: string
+    type: object
+  models.BaseIntegrationWABACreateRequest:
+    properties:
+      business_account_id:
+        type: string
+      name:
+        type: string
+      phone_number_id:
+        type: string
+      user_id:
+        type: string
+      waba_api_key:
+        type: string
+    type: object
+  models.BaseIntegrationWABAResponse:
+    properties:
+      base_integration_id:
+        type: string
+      base_integration_type:
+        type: string
+      business_account_id:
+        type: string
+      phone_number_id:
+        type: string
+      waba_api_key:
+        type: string
+    type: object
+  models.BaseIntegrationWabaEditRequest:
+    properties:
+      base_integration_id:
+        type: string
+      business_account_id:
+        type: string
+      phone_number_id:
+        type: string
+      waba_api_key:
+        type: string
+    type: object
+  models.BaseIntegrationWhatsAppCreateRequest:
+    properties:
+      claimed_by:
+        type: string
+      claimed_until:
+        type: string
+      is_active:
+        type: boolean
+      is_logged_in:
+        type: boolean
+      jid:
+        type: string
+      name:
+        type: string
+      phone_number:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.BaseIntegrationWhatsAppDeleteRequest:
+    properties:
+      phone_number:
+        type: string
+    type: object
+  models.BaseIntegrationWhatsAppEditRequest:
+    properties:
+      claimed_by:
+        type: string
+      claimed_until:
+        type: string
+      is_active:
+        type: boolean
+      is_logged_in:
+        type: boolean
+      jid:
+        type: string
+      phone_number:
+        type: string
+    type: object
+  models.BaseIntegrationWhatsAppResponse:
+    properties:
+      base_integration_id:
+        type: string
+      base_integration_type:
+        type: string
+      claimed_by:
+        type: string
+      claimed_until:
+        type: string
+      is_active:
+        type: boolean
+      is_logged_in:
+        type: boolean
+      jid:
+        type: string
+      phone_number:
+        type: string
+    type: object
+  models.BaseIntegrationWidgetCreateRequest:
+    properties:
+      name:
+        type: string
+      token:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.BaseIntegrationWidgetResponse:
+    properties:
+      token:
+        type: string
+    type: object
+  models.CertRegister:
+    properties:
+      cert:
+        type: string
+      phone_number_id:
+        type: string
+      pin:
+        type: string
+      waba_api_key:
+        type: string
+      whatsapp_business_account_id:
+        type: string
+    type: object
+  models.CheckWabaApiKeyRequest:
+    properties:
+      waba_api_key:
+        type: string
+    type: object
+  models.CheckWhatsappBusinessAccountIdRequest:
+    properties:
+      waba_api_key:
+        type: string
+      whatsapp_business_account_id:
+        type: string
+    type: object
+  models.ClientContactCreateRequest:
+    properties:
+      contact:
+        type: string
+      contact_type:
+        enum:
+        - EMAIL
+        - TELEPHONE
+        - TELEGRAM
+        - WHATSAPP
+        type: string
+    type: object
+  models.ClientCreateRequest:
+    properties:
+      contacts:
+        items:
+          $ref: '#/definitions/models.ClientContactCreateRequest'
+        type: array
+      name:
+        type: string
+    type: object
+  models.ClientEditRequest:
+    properties:
+      clientID:
+        type: string
+      name:
+        type: string
+      system_notes:
+        type: string
+    type: object
+  models.ClientResponse:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      system_notes:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.ClientsCreateRequest:
+    properties:
+      clients:
+        items:
+          $ref: '#/definitions/models.ClientCreateRequest'
+        type: array
+      user_id:
+        type: string
+    type: object
+  models.CompleteCallRequest:
+    properties:
+      call_error:
+        type: boolean
+      description:
+        items:
+          $ref: '#/definitions/models.TaskDescriptionCreateMessageRequest'
+        type: array
+      duration:
+        type: number
+      recording_link:
+        type: string
+      task_id:
+        type: string
+    type: object
+  models.ConsumePlanRequest:
+    properties:
+      base_integration_id:
+        type: string
+      dry:
+        type: boolean
+      resources:
+        additionalProperties:
+          type: integer
+        type: object
+    type: object
+  models.ContactCreateRequest:
+    properties:
+      client_id:
+        default: 00000000-0000-0000-0000-000000000000
+        type: string
+      contact:
+        type: string
+      contact_type:
+        enum:
+        - EMAIL
+        - TELEPHONE
+        - TELEGRAM
+        - WHATSAPP
+        type: string
+    type: object
+  models.ContactEditRequest:
+    properties:
+      contact:
+        type: string
+      contact_type:
+        enum:
+        - EMAIL
+        - TELEPHONE
+        - TELEGRAM
+        - WHATSAPP
+        type: string
+    type: object
+  models.ContactResponse:
+    properties:
+      client_id:
+        default: 00000000-0000-0000-0000-000000000000
+        type: string
+      contact:
+        type: string
+      contact_type:
+        enum:
+        - EMAIL
+        - TELEPHONE
+        - TELEGRAM
+        - WHATSAPP
+        type: string
+      created_at:
+        default: "1970-01-01T00:00:00Z"
+        type: string
+      id:
+        default: 00000000-0000-0000-0000-000000000000
+        type: string
+      updated_at:
+        default: "1970-01-01T00:00:00Z"
+        type: string
+    type: object
+  models.CreateSummaryRequest:
+    properties:
+      aim:
+        type: string
+      dialog:
+        items:
+          $ref: '#/definitions/models.TextMessage'
+        type: array
+    type: object
+  models.CreateSummaryResponse:
+    properties:
+      lead:
+        type: boolean
+      reason:
+        type: string
+    type: object
+  models.CreateUserRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  models.DetalizationDescriptionCreateRequest:
+    properties:
+      client_id:
+        type: string
+      context:
+        type: string
+      description_role:
+        type: string
+      is_farewell:
+        type: boolean
+      is_successful:
+        type: boolean
+      stage_id:
+        type: string
+    type: object
+  models.DetalizationDescriptionResponse:
+    properties:
+      context:
+        type: string
+      created_at:
+        type: string
+      description_role:
+        type: string
+      detalization_id:
+        type: string
+      id:
+        type: string
+      is_farewell:
+        type: boolean
+      is_successful:
+        type: boolean
+    type: object
+  models.DetalizationResponse:
+    properties:
+      client_id:
+        type: string
+      created_at:
+        type: string
+      description:
+        items:
+          $ref: '#/definitions/models.DetalizationDescriptionResponse'
+        type: array
+      dialog_status:
+        type: string
+      duration:
+        type: number
+      id:
+        type: string
+      is_lead:
+        type: boolean
+      recording_link:
+        type: string
+      reminder_count:
+        type: integer
+      result:
+        type: string
+      stage_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.EditUserByIDRequest:
+    properties:
+      country_code:
+        type: string
+      legal_name:
+        type: string
+    type: object
+  models.EmailSenderCheckRequest:
+    properties:
+      integration_id:
+        description: IntegrationID - уникальный идентификатор используемой для проверки
+          почты интеграции EmailSender
+        type: string
+    required:
+    - integration_id
+    type: object
+  models.EmailSenderCheckResponse:
+    properties:
+      new_messages_count:
+        description: NewMessagesCount - количество найденных новых, непрочитанных
+          писем
+        type: integer
+      status:
+        description: Status указывает результат операции, например, "ok"
+        type: string
+    type: object
+  models.EmailSenderSendRequest:
+    properties:
+      body:
+        description: Body - HTML или текстовое содержимое письма
+        type: string
+      integration_id:
+        description: IntegrationID - уникальный идентификатор используемой интеграции
+          EmailSender
+        type: string
+      recipients:
+        description: Recipients - список адресов электронной почты получателей
+        items:
+          type: string
+        type: array
+      subject:
+        description: Subject - тема письма
+        type: string
+    required:
+    - body
+    - integration_id
+    - recipients
+    type: object
+  models.EmailSenderSendResponse:
+    properties:
+      message:
+        description: Message предоставляет дополнительную информацию об операции
+        type: string
+      status:
+        description: Status указывает результат операции, например, "ok"
+        type: string
+    type: object
+  models.Error:
+    properties:
+      code:
+        type: string
+      fields:
+        additionalProperties:
+          type: string
+        type: object
+      message:
+        type: string
+    type: object
+  models.FunnelCreateRequest:
+    properties:
+      company:
+        type: string
+      name:
+        type: string
+      products:
+        type: string
+      sales:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.FunnelEditRequest:
+    properties:
+      company:
+        type: string
+      name:
+        type: string
+      products:
+        type: string
+      sales:
+        type: string
+    type: object
+  models.FunnelResponse:
+    properties:
+      company:
+        type: string
+      created_at:
+        type: string
+      funnel_status:
+        enum:
+        - ACTIVE
+        - INACTIVE
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      products:
+        type: string
+      sales:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.FunnelsListResponse:
+    properties:
+      funnels:
+        items:
+          $ref: '#/definitions/models.FunnelResponse'
+        type: array
+      metadata:
+        $ref: '#/definitions/models.PaginationMetadata'
+    type: object
+  models.GetAllPhonesRequest:
+    properties:
+      waba_api_key:
+        type: string
+      whatsapp_business_account_id:
+        type: string
+    type: object
+  models.GetAllTemplatesRequest:
+    properties:
+      waba_api_key:
+        type: string
+      whatsapp_business_account_id:
+        type: string
+    type: object
+  models.GetContactsRequest:
+    properties:
+      phone_number_id:
+        type: string
+      waba_api_key:
+        type: string
+    type: object
+  models.GetContactsResponse:
+    properties:
+      contacts:
+        items:
+          $ref: '#/definitions/models.WabaContactResponse'
+        type: array
+    type: object
+  models.GetDialogsRequest:
+    properties:
+      phone_number_id:
+        type: string
+      waba_api_key:
+        type: string
+    type: object
+  models.GetDialogsResponse:
+    properties:
+      dialogs:
+        items:
+          $ref: '#/definitions/models.WabaDialogResponse'
+        type: array
+    type: object
+  models.IncomingCallRequest:
+    properties:
+      gateway:
+        type: string
+      phone:
+        type: string
+    type: object
+  models.IncomingMessage:
+    properties:
+      body:
+        type: string
+      message_from:
+        type: string
+      message_id:
+        type: string
+      phone_number_id:
+        type: string
+      time:
+        type: string
+      webhook_login:
+        type: string
+    type: object
+  models.IntegrationsCreateRequest:
+    properties:
+      name:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  models.MessageWhatsappReceived:
+    properties:
+      from:
+        type: string
+      jid:
+        type: string
+      message:
+        type: string
+    type: object
+  models.NotifierIntegrationResponse:
+    properties:
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      notifier_integration_type:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.NotifierIntegrationTelegramCreateRequest:
+    properties:
+      chat_id:
+        type: integer
+      name:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.NotifierIntegrationTelegramResponse:
+    properties:
+      chat_id:
+        type: integer
+      notifier_integration_id:
+        type: string
+      notifier_integration_type:
+        type: string
+    type: object
+  models.PaginatedClientResponse:
+    properties:
+      clients:
+        items:
+          $ref: '#/definitions/models.ClientResponse'
+        type: array
+      metadata:
+        $ref: '#/definitions/models.PaginationMetadata'
+    type: object
+  models.PaginatedTaskResponse:
+    properties:
+      metadata:
+        $ref: '#/definitions/models.PaginationMetadata'
+      tasks:
+        items:
+          $ref: '#/definitions/models.TaskResponse'
+        type: array
+    type: object
+  models.PaginationMetadata:
+    properties:
+      page:
+        type: integer
+      per_page:
+        type: integer
+      total_items:
+        type: integer
+    type: object
+  models.PlanResponse:
+    properties:
+      created_at:
+        type: string
+      duration_days:
+        type: integer
+      id:
+        type: string
+      is_active:
+        type: boolean
+      min_resources:
+        additionalProperties:
+          type: number
+        type: object
+      name:
+        type: string
+      overspend:
+        additionalProperties:
+          type: number
+        type: object
+      prices:
+        additionalProperties:
+          type: number
+        type: object
+      tokens:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  models.ScriptPartsGenerationRequest:
+    properties:
+      client_after:
+        type: string
+      client_before:
+        type: string
+      client_current:
+        type: string
+      communication_channel:
+        description: Данные для стадии воронки
+        type: string
+      company:
+        description: Данные для воронки
+        type: string
+      products:
+        type: string
+      sales:
+        type: string
+    type: object
+  models.ScriptPartsResponse:
+    properties:
+      dialog_context:
+        type: string
+      sale_script:
+        type: string
+      service_context:
+        type: string
+    type: object
+  models.ScriptRequest:
+    properties:
+      dialog_context:
+        type: string
+      sale_script:
+        type: string
+      service_context:
+        type: string
+    type: object
+  models.ScriptResponse:
+    properties:
+      text_script:
+        type: string
+    type: object
+  models.StageConnectRequest:
+    properties:
+      next_stage_id:
+        type: string
+    type: object
+  models.StageCreateRequest:
+    properties:
+      base_integration_id:
+        type: string
+      delay_between_actions:
+        type: integer
+      funnel_id:
+        type: string
+      max_reminder_attempts:
+        type: integer
+      name:
+        type: string
+      reminder_delay_days:
+        type: integer
+      user_id:
+        type: string
+      work_hours_end:
+        type: string
+      work_hours_start:
+        type: string
+    type: object
+  models.StageEditRequest:
+    properties:
+      base_integration_id:
+        type: string
+      delay_between_actions:
+        type: integer
+      max_reminder_attempts:
+        type: integer
+      name:
+        type: string
+      reminder_delay_days:
+        type: integer
+      work_hours_end:
+        type: string
+      work_hours_start:
+        type: string
+    type: object
+  models.StageNotifierIntegrationConnectRequest:
+    properties:
+      notifier_integration_id:
+        type: string
+    type: object
+  models.StageNotifierIntegrationConnectionResponse:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      notifier_integration_id:
+        type: string
+      stage_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.StageNotifierIntegrationDisconnectRequest:
+    properties:
+      notifier_integration_id:
+        type: string
+    type: object
+  models.StageRegenerateScriptRequest:
+    properties:
+      client_after:
+        type: string
+      client_before:
+        type: string
+      client_current:
+        type: string
+      communication_channel:
+        type: string
+    type: object
+  models.StageResponse:
+    properties:
+      base_integration_id:
+        type: string
+      created_at:
+        type: string
+      delay_between_actions:
+        type: integer
+      funnel_id:
+        type: string
+      id:
+        type: string
+      max_reminder_attempts:
+        type: integer
+      name:
+        type: string
+      next_stage_id:
+        type: string
+      reminder_delay_days:
+        type: integer
+      updated_at:
+        type: string
+      work_hours_end:
+        type: string
+      work_hours_start:
+        type: string
+    type: object
+  models.StageScriptResponse:
+    properties:
+      dialog_context:
+        type: string
+      sale_script:
+        type: string
+      service_context:
+        type: string
+    type: object
+  models.StageUpdateScriptRequest:
+    properties:
+      dialog_context:
+        type: string
+      sale_script:
+        type: string
+      service_context:
+        type: string
+    type: object
+  models.TapiOutgoingCallRequest:
+    properties:
+      call_id:
+        type: string
+      gateway:
+        type: string
+      instructions:
+        type: string
+      phone:
+        type: string
+      scenario:
+        type: string
+      task_id:
+        type: string
+      temperature:
+        type: number
+      voice:
+        type: string
+    type: object
+  models.TaskCompleteRequest:
+    properties:
+      duration:
+        type: number
+      is_lead:
+        type: boolean
+      recording_link:
+        type: string
+      result:
+        type: string
+    type: object
+  models.TaskCreateRequest:
+    properties:
+      attachment_link:
+        type: string
+      client_id:
+        type: string
+      notification_purpose:
+        type: string
+      notify_at:
+        type: string
+      stage_id:
+        type: string
+      task_status:
+        type: string
+    type: object
+  models.TaskDescriptionAddMessagesRequest:
+    properties:
+      messages:
+        items:
+          $ref: '#/definitions/models.TaskDescriptionCreateMessageRequest'
+        type: array
+    type: object
+  models.TaskDescriptionCreateMessageRequest:
+    properties:
+      content:
+        type: string
+      description_role:
+        type: string
+    type: object
+  models.TaskDescriptionResponse:
+    properties:
+      content:
+        type: string
+      created_at:
+        type: string
+      description_role:
+        type: string
+      id:
+        type: string
+      task_id:
+        type: string
+    type: object
+  models.TaskEditRequest:
+    properties:
+      attachment_link:
+        type: string
+      notification_purpose:
+        type: string
+      notify_at:
+        type: string
+    type: object
+  models.TaskFailRequest:
+    properties:
+      reason:
+        type: string
+      status:
+        type: string
+    type: object
+  models.TaskRescheduleRequest:
+    properties:
+      notify_at:
+        type: string
+    type: object
+  models.TaskResponse:
+    properties:
+      attachment_link:
+        type: string
+      client_id:
+        type: string
+      created_at:
+        type: string
+      duration:
+        type: number
+      id:
+        type: string
+      is_lead:
+        type: boolean
+      notification_purpose:
+        type: string
+      notify_at:
+        type: string
+      recording_link:
+        type: string
+      result:
+        type: string
+      stage_id:
+        type: string
+      task_status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.TelephonyDialogItem:
+    properties:
+      role:
+        type: string
+      text:
+        type: string
+      time:
+        type: string
+    type: object
+  models.TelephonyGiveMeTrunksResponse:
+    properties:
+      trunks:
+        items:
+          $ref: '#/definitions/models.TelephonyTrunk'
+        type: array
+    type: object
+  models.TelephonyIncomingCallFinishRequest:
+    properties:
+      call_id:
+        type: string
+      dialog:
+        items:
+          $ref: '#/definitions/models.TelephonyDialogItem'
+        type: array
+      duration:
+        type: number
+      export_s3_path:
+        type: string
+    type: object
+  models.TelephonyIncomingCallStartRequest:
+    properties:
+      gateway:
+        type: string
+      phone:
+        type: string
+    type: object
+  models.TelephonyIncomingCallStartResponse:
+    properties:
+      call_id:
+        type: string
+      instructions:
+        type: string
+      scenario:
+        type: string
+    type: object
+  models.TelephonyTrunk:
+    properties:
+      from_domain:
+        type: string
+      from_user:
+        type: string
+      gateway:
+        type: string
+      password:
+        type: string
+      proxy:
+        type: string
+      username:
+        type: string
+    type: object
+  models.TextGenerateRequest:
+    properties:
+      dialog:
+        items:
+          $ref: '#/definitions/models.TextMessage'
+        type: array
+    type: object
+  models.TextGenerateResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  models.TextInput:
+    properties:
+      chat_type:
+        type: string
+      message:
+        type: string
+      receiver_id:
+        type: string
+      sender_id:
+        type: string
+    type: object
+  models.TextMessage:
+    properties:
+      context:
+        type: string
+      role:
+        type: string
+    type: object
+  models.TextOutput:
+    properties:
+      message:
+        type: string
+      receiver_id:
+        type: string
+      sender_id:
+        type: string
+    type: object
+  models.UserResponse:
+    properties:
+      active_plan_id:
+        type: string
+      country_code:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      is_admin:
+        type: boolean
+      is_email_confirmed:
+        type: boolean
+      is_phone_number_confirmed:
+        type: boolean
+      legal_name:
+        type: string
+      phone_number:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.WabaContactResponse:
+    properties:
+      phone:
+        type: string
+    type: object
+  models.WabaDialogMessage:
+    properties:
+      body:
+        type: string
+      direction:
+        type: string
+      time:
+        type: string
+    type: object
+  models.WabaDialogResponse:
+    properties:
+      dialogs:
+        items:
+          $ref: '#/definitions/models.WabaDialogMessage'
+        type: array
+      phone:
+        type: string
+    type: object
+  models.WabaTemplateMessage:
+    properties:
+      phone_number_id:
+        type: string
+      template_name:
+        type: string
+      to:
+        type: string
+      waba_api_key:
+        type: string
+    type: object
+  models.WabaTextMessage:
+    properties:
+      body:
+        type: string
+      phone_number_id:
+        type: string
+      to:
+        type: string
+      waba_api_key:
+        type: string
+    type: object
+  models.WebhookRegistrationSuccess:
+    properties:
+      whatsapp_business_account_id:
+        type: string
+    type: object
+  models.WhatsappBusinessAccountId:
+    properties:
+      waba_api_key:
+        type: string
+      whatsapp_business_account_id:
+        type: string
+    type: object
+  models.WhatsappIntegrationCountResponse:
+    properties:
+      integration_count:
+        type: number
+    type: object
+  models.WhatsappNewIntegrationRequest:
+    properties:
+      name:
+        type: string
+      phone_number:
+        type: string
+      user_id:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /chat/input:
+    post:
+      consumes:
+      - application/json
+      description: When L1 chat integration receives a message from a client, this
+        endpoint must be called to process the message.
+      parameters:
+      - description: Message details
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/models.TextInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Received
+          schema:
+            type: string
+        "400":
+          description: Invalid request format
+          schema:
+            type: string
+        "402":
+          description: Not enough messages
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Chat input handler
+      tags:
+      - chat
+  /emailsender/check-incoming:
+    post:
+      consumes:
+      - application/json
+      description: Initiates a check for new emails for a specific integration.
+      parameters:
+      - description: Email checking request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.EmailSenderCheckRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Result of the email check
+          schema:
+            $ref: '#/definitions/models.EmailSenderCheckResponse'
+        "400":
+          description: Invalid request format
+          schema:
+            $ref: '#/definitions/models.Error'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/models.Error'
+      summary: Check for incoming emails
+      tags:
+      - emailsender
+  /emailsender/send-email:
+    post:
+      consumes:
+      - application/json
+      description: Accepts email data, processes it, and sends it via the emailsender
+        service.
+      parameters:
+      - description: Email sending request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.EmailSenderSendRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Email sent successfully
+          schema:
+            $ref: '#/definitions/models.EmailSenderSendResponse'
+        "400":
+          description: Invalid request format
+          schema:
+            $ref: '#/definitions/models.Error'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/models.Error'
+      summary: Send an email
+      tags:
+      - emailsender
+  /funnel-operator/funnels:
+    get:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - in: query
+        name: desc
+        type: boolean
+      - in: query
+        name: name
+        type: string
+      - in: query
+        name: order_by
+        type: string
+      - in: query
+        name: page
+        type: integer
+      - in: query
+        name: per_page
+        type: integer
+      - in: query
+        name: user_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Funnel
+          schema:
+            $ref: '#/definitions/models.FunnelsListResponse'
+      summary: User operator get funnels handler
+      tags:
+      - funnel-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Funnel operator create funnel request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.FunnelCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Funnel
+          schema:
+            $ref: '#/definitions/models.FunnelResponse'
+      summary: User operator create funnel handler
+      tags:
+      - funnel-operator
+  /funnel-operator/funnels/{funnel_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Funnel ID
+        in: path
+        name: funnel_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Funnel deleted successfully
+          schema:
+            type: string
+      summary: Funnel operator delete funnel handler
+      tags:
+      - funnel-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Funnel ID
+        in: path
+        name: funnel_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Funnel
+          schema:
+            $ref: '#/definitions/models.FunnelResponse'
+      summary: Funnel operator get funnel by id handler
+      tags:
+      - funnel-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Funnel ID
+        in: path
+        name: funnel_id
+        required: true
+        type: string
+      - description: Funnel operator edit funnel request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.FunnelEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Funnel
+          schema:
+            $ref: '#/definitions/models.FunnelResponse'
+      summary: Funnel operator edit funnel handler
+      tags:
+      - funnel-operator
+  /funnel-operator/funnels/{funnel_id}/activate:
+    post:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Funnel ID
+        in: path
+        name: funnel_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Funnel activated successfully
+          schema:
+            type: string
+      summary: Funnel operator activate funnel handler
+      tags:
+      - funnel-operator
+  /funnel-operator/funnels/{funnel_id}/deactivate:
+    post:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Funnel ID
+        in: path
+        name: funnel_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Funnel deactivated successfully
+          schema:
+            type: string
+      summary: Funnel operator deactivate funnel handler
+      tags:
+      - funnel-operator
+  /funnel-operator/funnels/{funnel_id}/free-connections:
+    get:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Funnel ID
+        in: path
+        name: funnel_id
+        required: true
+        type: string
+      - in: query
+        name: stage_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage
+          schema:
+            $ref: '#/definitions/models.StageResponse'
+      summary: Funnel operator get funnel free connections handler
+      tags:
+      - funnel-operator
+  /funnel-operator/stages:
+    get:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - in: query
+        name: base_integration_id
+        type: string
+      - in: query
+        name: funnel_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage
+          schema:
+            $ref: '#/definitions/models.StageResponse'
+      summary: User operator get stages handler
+      tags:
+      - funnel-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Funnel operator create stage request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.StageCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage
+          schema:
+            $ref: '#/definitions/models.StageResponse'
+      summary: User operator create stage handler
+      tags:
+      - funnel-operator
+  /funnel-operator/stages/{stage_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage deleted successfully
+          schema:
+            type: string
+      summary: Funnel operator delete stage handler
+      tags:
+      - funnel-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage
+          schema:
+            $ref: '#/definitions/models.StageResponse'
+      summary: Funnel operator get stage by id handler
+      tags:
+      - funnel-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      - description: Funnel operator edit stage request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.StageEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage
+          schema:
+            $ref: '#/definitions/models.StageResponse'
+      summary: Funnel operator edit stage handler
+      tags:
+      - funnel-operator
+  /funnel-operator/stages/{stage_id}/integrations:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      - description: Funnel operator disconnect integration from stage request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.StageNotifierIntegrationDisconnectRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Connection disconnected successfully
+          schema:
+            type: string
+      summary: Funnel operator disconnect notifier integration from stage handler
+      tags:
+      - funnel-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Connection
+          schema:
+            items:
+              $ref: '#/definitions/models.StageNotifierIntegrationConnectionResponse'
+            type: array
+      summary: Funnel operator get stage notifier integration connections handler
+      tags:
+      - funnel-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      - description: Funnel operator connect integration to stage request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.StageNotifierIntegrationConnectRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Connection connected successfully
+          schema:
+            type: string
+      summary: Funnel operator connect notifier integration to stage handler
+      tags:
+      - funnel-operator
+  /funnel-operator/stages/{stage_id}/next:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage disconnected successfully
+          schema:
+            type: string
+      summary: Funnel operator disconnect stage handler
+      tags:
+      - funnel-operator
+    patch:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      - description: Funnel operator connect stage request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.StageConnectRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage connected successfully
+          schema:
+            type: string
+      summary: Funnel operator connect stage handler
+      tags:
+      - funnel-operator
+  /funnel-operator/stages/{stage_id}/script:
+    get:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage script response
+          schema:
+            $ref: '#/definitions/models.StageScriptResponse'
+      summary: Funnel operator get stage script handler
+      tags:
+      - funnel-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult funnel-operator documentation.
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      - description: Funnel operator update stage script request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.StageUpdateScriptRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage script response
+          schema:
+            $ref: '#/definitions/models.StageScriptResponse'
+      summary: Funnel operator update stage script handler
+      tags:
+      - funnel-operator
+  /funnel-operator/stages/{stage_id}/script/regenerate:
+    post:
+      consumes:
+      - application/json
+      description: Регенерирует скрипт стадии на основе данных о компании и дополнительных
+        параметров от пользователя
+      parameters:
+      - description: Stage ID
+        in: path
+        name: stage_id
+        required: true
+        type: string
+      - description: Funnel operator regenerate stage script request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.StageRegenerateScriptRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Stage script response
+          schema:
+            $ref: '#/definitions/models.StageScriptResponse'
+      summary: Funnel operator regenerate stage script handler
+      tags:
+      - funnel-operator
+  /funnel/{funnel_id}/activate:
+    post:
+      consumes:
+      - application/json
+      description: Will try to activate the funnel, and will return an error if it
+        fails.
+      parameters:
+      - description: Funnel ID
+        in: path
+        name: funnel_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Funnel activated successfully
+          schema:
+            type: string
+        "400":
+          description: Invalid funnel ID
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Funnel activate handler
+      tags:
+      - tasks
+  /funnel/{funnel_id}/deactivate:
+    post:
+      consumes:
+      - application/json
+      description: Will try to deactivate the funnel, and will return an error if
+        it fails.
+      parameters:
+      - description: Funnel ID
+        in: path
+        name: funnel_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Funnel activated successfully
+          schema:
+            type: string
+        "400":
+          description: Invalid funnel ID
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Funnel deactivate handler
+      tags:
+      - tasks
+  /integrations-operator/base:
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - in: query
+        name: user_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            items:
+              $ref: '#/definitions/models.BaseIntegrationResponse'
+            type: array
+      summary: User operator get base integrations by user id handler
+      tags:
+      - integrations-operator
+  /integrations-operator/base/{base_integration_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Base integration ID
+        in: path
+        name: base_integration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration deleted successfully
+          schema:
+            type: string
+      summary: User operator delete base integration handler
+      tags:
+      - integrations-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Base integration ID
+        in: path
+        name: base_integration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+      summary: User operator get base integration by id handler
+      tags:
+      - integrations-operator
+  /integrations-operator/base/{base_integration_id}/telegram-bot:
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Base integration ID
+        in: path
+        name: base_integration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationTelegramBotResponse'
+      summary: User operator get base integration telegram handler
+      tags:
+      - integrations-operator
+  /integrations-operator/base/{base_integration_id}/telephone:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Base integration ID
+        in: path
+        name: base_integration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration deleted successfully
+          schema:
+            type: string
+      summary: '[ DEPRECATED! ] User operator delete base integration telephone handler'
+      tags:
+      - integrations-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Base integration ID
+        in: path
+        name: base_integration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationTelephoneResponse'
+      summary: User operator get base integration telephone handler
+      tags:
+      - integrations-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Base integration ID
+        in: path
+        name: base_integration_id
+        required: true
+        type: string
+      - description: Integrations operator edit base integration telephone request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationTelephoneEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+      summary: User operator edit base integration telephone handler
+      tags:
+      - integrations-operator
+  /integrations-operator/base/{base_integration_id}/widget:
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Base integration ID
+        in: path
+        name: base_integration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationWidgetResponse'
+      summary: User operator get base integration widget handler
+      tags:
+      - integrations-operator
+  /integrations-operator/base/emailsender:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves a list of all EmailSender base integrations, optionally
+        filtered by activity status.
+      parameters:
+      - description: Filter by active status
+        in: query
+        name: is_active
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of EmailSender integrations
+          schema:
+            items:
+              $ref: '#/definitions/models.BaseIntegrationEmailSenderResponse'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/models.Error'
+      summary: Get all EmailSender integrations
+      tags:
+      - integrations-operator
+    post:
+      consumes:
+      - application/json
+      description: Creates a new base integration for EmailSender with SMTP/IMAP credentials.
+      parameters:
+      - description: EmailSender Integration Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationEmailSenderCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully created integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+        "400":
+          description: Invalid request format
+          schema:
+            $ref: '#/definitions/models.Error'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/models.Error'
+      summary: Create EmailSender integration
+      tags:
+      - integrations-operator
+  /integrations-operator/base/emailsender/{base_integration_id}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves detailed information about a single EmailSender integration
+        by its unique ID.
+      parameters:
+      - description: Base Integration ID
+        in: path
+        name: base_integration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Detailed EmailSender integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationEmailSenderResponse'
+        "404":
+          description: Integration not found
+          schema:
+            $ref: '#/definitions/models.Error'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/models.Error'
+      summary: Get EmailSender integration by ID
+      tags:
+      - integrations-operator
+    put:
+      consumes:
+      - application/json
+      description: Updates the settings of an existing EmailSender integration.
+      parameters:
+      - description: Base Integration ID
+        in: path
+        name: base_integration_id
+        required: true
+        type: string
+      - description: Fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationEmailSenderEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully updated integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+        "400":
+          description: Invalid request format
+          schema:
+            $ref: '#/definitions/models.Error'
+        "404":
+          description: Integration not found
+          schema:
+            $ref: '#/definitions/models.Error'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/models.Error'
+      summary: Edit EmailSender integration
+      tags:
+      - integrations-operator
+  /integrations-operator/base/telegram-bot:
+    post:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator create base integration telegram bot request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationTelegramBotCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+      summary: User operator create base integration telegram bot handler
+      tags:
+      - integrations-operator
+  /integrations-operator/base/telegram-userbot:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator delete base integration telegram userbot
+          request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationTelegramUserbotDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration deleted successfully
+          schema:
+            type: string
+      summary: User operator delete base integration telegram userbot handler
+      tags:
+      - integrations-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - default: 00000000-0000-0000-0000-000000000000
+        in: query
+        name: base_integration_id
+        type: string
+      - in: query
+        name: integration_status
+        type: string
+      - in: query
+        name: session_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            items:
+              $ref: '#/definitions/models.BaseIntegrationTelegramUserbotResponse'
+            type: array
+      summary: User operator get base integration telegram userbot handler
+      tags:
+      - integrations-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator create base integration telegram userbot
+          request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationTelegramUserbotCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+      summary: User operator create base integration telegram handler
+      tags:
+      - integrations-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator edit base integration telegram userbot
+          request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationTelegramUserbotEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+      summary: User operator edit base integration telegram userbot handler
+      tags:
+      - integrations-operator
+  /integrations-operator/base/telephone:
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - in: query
+        name: is_active
+        type: boolean
+      - in: query
+        name: user_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            items:
+              $ref: '#/definitions/models.BaseIntegrationTelephoneResponse'
+            type: array
+      summary: User operator get base integrations telephone handler
+      tags:
+      - integrations-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator create base integration telephone request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationTelephoneCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+      summary: User operator create base integration telephone handler
+      tags:
+      - integrations-operator
+  /integrations-operator/base/waba:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - in: query
+        name: base_integration_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration deleted successfully
+          schema:
+            type: string
+      summary: User operator delete base integration waba handler
+      tags:
+      - integrations-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - in: query
+        name: base_integration_id
+        type: string
+      - in: query
+        name: phone_number_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationWABAResponse'
+      summary: User operator get base integration waba handler
+      tags:
+      - integrations-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator create base integration waba request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationWABACreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+      summary: User operator create base integration waba handler
+      tags:
+      - integrations-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Base integration id
+        in: query
+        name: base_integration_id
+        required: true
+        type: string
+      - description: Integrations operator edit base integration waba request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationWabaEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationWABAResponse'
+      summary: User operator edit base integration waba handler
+      tags:
+      - integrations-operator
+  /integrations-operator/base/whatsapp:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator delete base integration whatsapp request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationWhatsAppDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration deleted successfully
+          schema:
+            type: string
+      summary: User operator delete base integration whatsapp handler
+      tags:
+      - integrations-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - in: query
+        name: base_integration_id
+        type: string
+      - in: query
+        name: jid
+        type: string
+      - in: query
+        name: phone_number
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            items:
+              $ref: '#/definitions/models.BaseIntegrationWhatsAppResponse'
+            type: array
+      summary: User operator get base integration whatsapp handler
+      tags:
+      - integrations-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator create base integration whatsapp request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationWhatsAppCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+      summary: User operator create base integration whatsapp handler
+      tags:
+      - integrations-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator edit base integration whatsapp request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationWhatsAppEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+      summary: User operator edit base integration whatsapp handler
+      tags:
+      - integrations-operator
+  /integrations-operator/base/widget:
+    post:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator create base integration widget request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BaseIntegrationWidgetCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Base integration
+          schema:
+            $ref: '#/definitions/models.BaseIntegrationResponse'
+      summary: User operator create base integration widget handler
+      tags:
+      - integrations-operator
+  /integrations-operator/notifier:
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - in: query
+        name: notifier_integration_id
+        type: string
+      - in: query
+        name: stage_id
+        type: string
+      - in: query
+        name: user_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Notifier integration
+          schema:
+            items:
+              $ref: '#/definitions/models.NotifierIntegrationResponse'
+            type: array
+      summary: User operator get notifier integrations handler
+      tags:
+      - integrations-operator
+  /integrations-operator/notifier/{notifier_integration_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Notifier integration ID
+        in: path
+        name: notifier_integration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Notifier integration deleted successfully
+          schema:
+            type: string
+      summary: User operator delete notifier integration handler
+      tags:
+      - integrations-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Notifier integration ID
+        in: path
+        name: notifier_integration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Notifier integration
+          schema:
+            $ref: '#/definitions/models.NotifierIntegrationResponse'
+      summary: User operator get notifier integration by id handler
+      tags:
+      - integrations-operator
+  /integrations-operator/notifier/telegram:
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - in: query
+        name: notifier_integration_id
+        type: string
+      - in: query
+        name: stage_id
+        type: string
+      - in: query
+        name: user_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Notifier integration
+          schema:
+            items:
+              $ref: '#/definitions/models.NotifierIntegrationTelegramResponse'
+            type: array
+      summary: User operator get notifier integrations telegram handler
+      tags:
+      - integrations-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Integrations operator create notifier integrations telegram request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.NotifierIntegrationTelegramCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Notifier integration
+          schema:
+            $ref: '#/definitions/models.NotifierIntegrationResponse'
+      summary: User operator create notifier integrations telegram handler
+      tags:
+      - integrations-operator
+  /integrations/base/telegram-userbot:
+    get:
+      consumes:
+      - application/json
+      description: 'WS: на вход {name, user_id}; проксируем события QR/ERROR; по SUCCESS
+        создаём интеграцию'
+      produces:
+      - application/json
+      responses: {}
+      summary: Integrations operator create base integration telegram userbot handler
+        (WS)
+      tags:
+      - integrations
+  /integrations/base/whatsapp:
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Whatsapp master new integration request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.WhatsappNewIntegrationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Integrations operator create base integration whatsapp handler
+      tags:
+      - integrations
+  /integrations/notifier/telegram:
+    get:
+      consumes:
+      - application/json
+      description: Please consult integrations-operator documentation.
+      parameters:
+      - description: Notifier integration telegram create request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.IntegrationsCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Integrations operator create notifier integration telegram handler
+      tags:
+      - integrations
+  /scheduler-operator/clients:
+    get:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - in: query
+        name: desc
+        type: boolean
+      - in: query
+        name: order_by
+        type: string
+      - in: query
+        name: page
+        type: integer
+      - in: query
+        name: per_page
+        type: integer
+      - in: query
+        name: user_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Client
+          schema:
+            $ref: '#/definitions/models.PaginatedClientResponse'
+      summary: User operator get clients by user id handler
+      tags:
+      - scheduler-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Scheduler operator create client request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ClientsCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Client
+          schema:
+            $ref: '#/definitions/models.ClientResponse'
+      summary: User operator create client handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/clients/{client_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Client ID
+        in: path
+        name: client_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Client deleted successfully
+          schema:
+            type: string
+      summary: Scheduler operator delete client handler
+      tags:
+      - scheduler-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Client ID
+        in: path
+        name: client_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Client
+          schema:
+            $ref: '#/definitions/models.ClientResponse'
+      summary: Scheduler operator get client by id handler
+      tags:
+      - scheduler-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Client ID
+        in: path
+        name: client_id
+        required: true
+        type: string
+      - description: Scheduler operator edit client request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ClientEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Client
+          schema:
+            $ref: '#/definitions/models.ClientResponse'
+      summary: Scheduler operator edit client handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/contacts:
+    get:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - in: query
+        name: client_id
+        type: string
+      - in: query
+        name: contact
+        type: string
+      - enum:
+        - EMAIL
+        - TELEPHONE
+        - TELEGRAM
+        - WHATSAPP
+        in: query
+        name: contact_type
+        type: string
+      - in: query
+        name: user_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Contact
+          schema:
+            items:
+              $ref: '#/definitions/models.ContactResponse'
+            type: array
+      summary: Scheduler operator get contacts by client id handler
+      tags:
+      - scheduler-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Scheduler operator create contact request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ContactCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Contact
+          schema:
+            $ref: '#/definitions/models.ContactResponse'
+      summary: Scheduler operator create contact handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/contacts/{contact_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Contact ID
+        in: path
+        name: contact_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Contact deleted successfully
+          schema:
+            type: string
+      summary: Scheduler operator delete contact handler
+      tags:
+      - scheduler-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Contact ID
+        in: path
+        name: contact_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Contact
+          schema:
+            $ref: '#/definitions/models.ContactResponse'
+      summary: Scheduler operator get contact by id handler
+      tags:
+      - scheduler-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Contact ID
+        in: path
+        name: contact_id
+        required: true
+        type: string
+      - description: Scheduler operator edit contact request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ContactEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Contact
+          schema:
+            $ref: '#/definitions/models.ContactResponse'
+      summary: Scheduler operator edit contact handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/queue:
+    get:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - in: query
+        name: inactive_for
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Scheduled task
+          schema:
+            $ref: '#/definitions/models.TaskResponse'
+      summary: Scheduler operator get scheduled task handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/queue/{task_id}/accept:
+    post:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task
+          schema:
+            $ref: '#/definitions/models.TaskResponse'
+      summary: Scheduler operator accept task by id handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/queue/{task_id}/complete:
+    post:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      - description: Scheduler operator complete task by id request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.TaskCompleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task
+          schema:
+            $ref: '#/definitions/models.TaskResponse'
+      summary: Scheduler operator complete task by id handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/queue/{task_id}/fail:
+    post:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      - description: Scheduler operator fail task request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.TaskFailRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task
+          schema:
+            $ref: '#/definitions/models.TaskResponse'
+      summary: Scheduler operator fail task by id handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/queue/{task_id}/reschedule:
+    post:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      - description: Scheduler operator reschedule task request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.TaskRescheduleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task
+          schema:
+            $ref: '#/definitions/models.TaskResponse'
+      summary: Scheduler operator reschedule task by id handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/queue/{task_id}/start:
+    post:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task
+          schema:
+            $ref: '#/definitions/models.TaskResponse'
+      summary: Scheduler operator start task by id handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/tasks:
+    get:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - in: query
+        name: client_id
+        type: string
+      - in: query
+        name: desc
+        type: boolean
+      - in: query
+        name: order_by
+        type: string
+      - in: query
+        name: page
+        type: integer
+      - in: query
+        name: per_page
+        type: integer
+      - in: query
+        name: stage_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task
+          schema:
+            $ref: '#/definitions/models.PaginatedTaskResponse'
+      summary: User operator get tasks handler
+      tags:
+      - scheduler-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Scheduler operator create task request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.TaskCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task
+          schema:
+            $ref: '#/definitions/models.TaskResponse'
+      summary: User operator create task handler
+      tags:
+      - scheduler-operator
+  /scheduler-operator/tasks/{task_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task deleted successfully
+          schema:
+            type: string
+      summary: Scheduler operator delete task handler
+      tags:
+      - scheduler-operator
+    get:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task
+          schema:
+            $ref: '#/definitions/models.TaskResponse'
+      summary: Scheduler operator get task by id handler
+      tags:
+      - scheduler-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult scheduler-operator documentation.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      - description: Scheduler operator edit task request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.TaskEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task
+          schema:
+            $ref: '#/definitions/models.TaskResponse'
+      summary: Scheduler operator edit task handler
+      tags:
+      - scheduler-operator
+  /tasks/{task_id}/accept:
+    post:
+      consumes:
+      - application/json
+      description: Will try to accept the task, and will return an error if it fails.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task accepted successfully
+          schema:
+            type: string
+        "400":
+          description: Invalid task ID
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Accept task handler
+      tags:
+      - tasks
+  /tasks/{task_id}/finish:
+    post:
+      consumes:
+      - application/json
+      description: Will try to finish the task, and will return an error if it fails.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Task finished successfully
+          schema:
+            type: string
+        "400":
+          description: Invalid task ID
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Finish task handler
+      tags:
+      - tasks
+  /telephone/input:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        When L1 telephone integration receives a message from a client, this endpoint must be called to process the message.
+        Currently functions as ping
+      parameters:
+      - description: Message details
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/models.TextInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Message successfully sent
+          schema:
+            $ref: '#/definitions/models.TextOutput'
+        "400":
+          description: Invalid request format
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Telephone input handler
+      tags:
+      - telephone
+  /telephony/complete:
+    post:
+      consumes:
+      - application/json
+      description: Used by TApi to signal a completed call and give all details about
+        its completion
+      parameters:
+      - description: Complete call request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CompleteCallRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Complete call handler
+      tags:
+      - telephony
+  /telephony/give_me_trunks:
+    post:
+      consumes:
+      - application/json
+      description: Возвращает список активных SIP-транков для использования в телефонии
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Список активных транков
+          schema:
+            $ref: '#/definitions/models.TelephonyGiveMeTrunksResponse'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/models.Error'
+      summary: Получение активных транков
+      tags:
+      - telephony
+  /telephony/incoming_call_finish:
+    post:
+      consumes:
+      - application/json
+      description: Сохраняет диалог звонка в задачу
+      parameters:
+      - description: Данные завершения звонка
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.TelephonyIncomingCallFinishRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Успешное завершение
+          schema:
+            type: object
+        "400":
+          description: Ошибка валидации
+          schema:
+            $ref: '#/definitions/models.Error'
+      summary: '[DEPRECATED] Обработка завершения входящего звонка'
+      tags:
+      - telephony
+  /telephony/incoming_call_start:
+    post:
+      consumes:
+      - application/json
+      description: Получает параметры входящего звонка и возвращает call_id, scenario
+        и instructions
+      parameters:
+      - description: Параметры входящего звонка
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.TelephonyIncomingCallStartRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Данные для обработки звонка
+          schema:
+            $ref: '#/definitions/models.TelephonyIncomingCallStartResponse'
+        "400":
+          description: Ошибка валидации
+          schema:
+            $ref: '#/definitions/models.Error'
+        "404":
+          description: Интеграция, стадия или клиент не найдены
+          schema:
+            $ref: '#/definitions/models.Error'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/models.Error'
+      summary: '[DEPRECATED] Обработка начала входящего звонка'
+      tags:
+      - telephony
+  /telephony/receive:
+    post:
+      consumes:
+      - application/json
+      description: Used by TApi to signal an outgoing call and give all details about
+        it
+      parameters:
+      - description: Incoming call request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.IncomingCallRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.TapiOutgoingCallRequest'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Outgoing call handler
+      tags:
+      - telephony
+  /text-core/generate-script:
+    post:
+      consumes:
+      - application/json
+      description: Генерирует части скрипта на основе данных о компании и воронке
+      parameters:
+      - description: Text core generate script parts request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ScriptPartsGenerationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Script parts
+          schema:
+            $ref: '#/definitions/models.ScriptPartsResponse'
+      summary: Text core generate script parts handler
+      tags:
+      - text-core
+  /text-core/generate-script/compose:
+    post:
+      consumes:
+      - application/json
+      description: Собирает финальный скрипт из готовых частей
+      parameters:
+      - description: Text core compose script request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ScriptRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Script
+          schema:
+            $ref: '#/definitions/models.ScriptResponse'
+      summary: Text core compose script handler
+      tags:
+      - text-core
+  /text-core/summary:
+    post:
+      consumes:
+      - application/json
+      description: Please consult text-core documentation.
+      parameters:
+      - description: Text core create summary request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateSummaryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Text
+          schema:
+            $ref: '#/definitions/models.CreateSummaryResponse'
+      summary: Text core create summary handler
+      tags:
+      - text-core
+  /text-core/text/generate:
+    post:
+      consumes:
+      - application/json
+      description: Please consult text-core documentation.
+      parameters:
+      - description: Text core generate text message request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.TextGenerateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Text
+          schema:
+            $ref: '#/definitions/models.TextGenerateResponse'
+      summary: Text core generate text message handler
+      tags:
+      - text-core
+  /text-operator/detalization:
+    get:
+      consumes:
+      - application/json
+      description: Please consult text-operator documentation.
+      parameters:
+      - in: query
+        name: client_id
+        type: string
+      - in: query
+        name: stage_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Detalization
+          schema:
+            items:
+              $ref: '#/definitions/models.DetalizationResponse'
+            type: array
+      summary: Text operator get detalization by client and stage handler
+      tags:
+      - text-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult text-operator documentation.
+      parameters:
+      - description: Text operator add message request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.DetalizationDescriptionCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Detalization
+          schema:
+            $ref: '#/definitions/models.DetalizationResponse'
+      summary: Text operator add message handler
+      tags:
+      - text-operator
+  /text-operator/detalization/{detalization_id}:
+    get:
+      consumes:
+      - application/json
+      description: Please consult text-operator documentation.
+      parameters:
+      - description: Detalization ID
+        in: path
+        name: detalization_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Detalization
+          schema:
+            $ref: '#/definitions/models.DetalizationResponse'
+      summary: Text operator get detalization by id handler
+      tags:
+      - text-operator
+  /text-operator/dialogs/{task_id}:
+    get:
+      consumes:
+      - application/json
+      description: Please consult text-operator documentation.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Dialog
+          schema:
+            items:
+              $ref: '#/definitions/models.TaskDescriptionResponse'
+            type: array
+      summary: Text operator get dialog by id handler
+      tags:
+      - text-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult text-operator documentation.
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      - description: Text operator add messages request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.TaskDescriptionAddMessagesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Dialog
+          schema:
+            items:
+              $ref: '#/definitions/models.TaskDescriptionResponse'
+            type: array
+      summary: Text operator add messages handler
+      tags:
+      - text-operator
+  /user-operator/login:
+    post:
+      consumes:
+      - application/json
+      description: Please consult user-operator documentation.
+      parameters:
+      - description: User operator login request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User
+          schema:
+            $ref: '#/definitions/models.UserResponse'
+      summary: User operator login handler
+      tags:
+      - user-operator
+  /user-operator/plans:
+    get:
+      consumes:
+      - application/json
+      description: Please consult user-operator documentation.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Plans
+          schema:
+            items:
+              $ref: '#/definitions/models.PlanResponse'
+            type: array
+      summary: User operator get plans handler
+      tags:
+      - user-operator
+  /user-operator/plans/{plan_id}:
+    get:
+      consumes:
+      - application/json
+      description: Please consult user-operator documentation.
+      parameters:
+      - description: Plan ID
+        in: path
+        name: plan_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Plan
+          schema:
+            $ref: '#/definitions/models.PlanResponse'
+      summary: User operator get plan by id handler
+      tags:
+      - user-operator
+  /user-operator/users:
+    get:
+      consumes:
+      - application/json
+      description: Please consult user-operator documentation.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Users
+          schema:
+            items:
+              $ref: '#/definitions/models.UserResponse'
+            type: array
+      summary: User operator get users handler
+      tags:
+      - user-operator
+    post:
+      consumes:
+      - application/json
+      description: Please consult user-operator documentation.
+      parameters:
+      - description: User operator create user request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User
+          schema:
+            $ref: '#/definitions/models.UserResponse'
+      summary: User operator create user handler
+      tags:
+      - user-operator
+  /user-operator/users/{user_id}:
+    get:
+      consumes:
+      - application/json
+      description: Please consult user-operator documentation.
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User
+          schema:
+            $ref: '#/definitions/models.UserResponse'
+      summary: User operator get user by id handler
+      tags:
+      - user-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult user-operator documentation.
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - description: User operator edit user by id request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.EditUserByIDRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User
+          schema:
+            $ref: '#/definitions/models.UserResponse'
+      summary: User operator edit user by id handler
+      tags:
+      - user-operator
+  /user-operator/users/{user_id}/plan:
+    get:
+      consumes:
+      - application/json
+      description: Please consult user-operator documentation.
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Active plan
+          schema:
+            $ref: '#/definitions/models.ActivePlanResponse'
+      summary: User operator get user active plan handler
+      tags:
+      - user-operator
+    put:
+      consumes:
+      - application/json
+      description: Please consult user-operator documentation.
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - description: User operator apply plan to user request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ApplyPlanToUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Active plan
+          schema:
+            $ref: '#/definitions/models.ActivePlanResponse'
+      summary: User operator apply plan to user handler
+      tags:
+      - user-operator
+  /user-operator/users/{user_id}/plan/consume:
+    post:
+      consumes:
+      - application/json
+      description: Please consult user-operator documentation.
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - description: User operator consume plan request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ConsumePlanRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      summary: User operator consume plan handler
+      tags:
+      - user-operator
+  /waba/chat/send_first_template_message:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba send first template message request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.WabaTemplateMessage'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Waba send first template message handler
+      tags:
+      - waba
+  /waba/chat/send_text_message:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba send text message request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.WabaTextMessage'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Waba send text message handler
+      tags:
+      - waba
+  /waba/integration/cert/register:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba register cert request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CertRegister'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Waba register cert handler
+      tags:
+      - waba
+  /waba/integration/check/waba_api_key:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba check waba api key request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CheckWabaApiKeyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Waba check waba api key handler
+      tags:
+      - waba
+  /waba/integration/check/whatsapp_business_account_id:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba check whatsapp business account id request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CheckWhatsappBusinessAccountIdRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Waba check whatsapp business account id handler
+      tags:
+      - waba
+  /waba/integration/value/phones:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba get all phones request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GetAllPhonesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Waba get all phones handler
+      tags:
+      - waba
+  /waba/integration/value/templates:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba get all templates request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GetAllTemplatesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Waba get all templates response
+          schema:
+            items:
+              type: string
+            type: array
+      summary: Waba get all templates handler
+      tags:
+      - waba
+  /waba/integration/webhook/generate_metadata:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba generate webhook metadata request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.WhatsappBusinessAccountId'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Waba generate webhook metadata handler
+      tags:
+      - waba
+  /waba/ui/get_contacts:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba get contacts request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GetContactsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Waba get contacts response
+          schema:
+            $ref: '#/definitions/models.GetContactsResponse'
+      summary: Waba get contacts handler
+      tags:
+      - waba
+  /waba/ui/get_dialogs:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba get dialogs request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GetDialogsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Waba get dialogs response
+          schema:
+            $ref: '#/definitions/models.GetDialogsResponse'
+      summary: Waba get dialogs handler
+      tags:
+      - waba
+  /waba/whatsapp/receive:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba receive message request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.IncomingMessage'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Waba receive message handler
+      tags:
+      - waba
+  /waba/whatsapp/webhook_registration_success:
+    post:
+      consumes:
+      - application/json
+      description: Please consult waba documentation.
+      parameters:
+      - description: Waba webhook registration success request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.WebhookRegistrationSuccess'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Waba webhook registration success handler
+      tags:
+      - waba
+  /whatsapp-master/create:
+    get:
+      consumes:
+      - application/json
+      description: Please consult whatsapp-master documentation.
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+          schema:
+            type: string
+      summary: '[NOT FOR DIRECT USE] Whatsapp master login integration handler'
+      tags:
+      - whatsapp-master
+  /whatsapp-master/new_integration:
+    post:
+      consumes:
+      - application/json
+      description: Please consult whatsapp-master documentation.
+      parameters:
+      - description: Whatsapp master new integration request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.WhatsappNewIntegrationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Whatsapp master new integration handler
+      tags:
+      - whatsapp-master
+  /whatsapp-master/receive:
+    post:
+      consumes:
+      - application/json
+      description: Used by whatsapp-master to report of received messages
+      parameters:
+      - description: Whatsapp master receive message request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.MessageWhatsappReceived'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Whatsapp master receive message handler
+      tags:
+      - whatsapp-master
+  /whatsapp-master/remove_integration/{phone_number}:
+    delete:
+      consumes:
+      - application/json
+      description: Please consult whatsapp-master documentation.
+      parameters:
+      - description: Phone number
+        in: path
+        name: phone_number
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+          schema:
+            type: string
+      summary: Whatsapp master remove integration handler
+      tags:
+      - whatsapp-master
+  /whatsapp-master/start_integration/{phone_number}:
+    post:
+      consumes:
+      - application/json
+      description: Please consult whatsapp-master documentation.
+      parameters:
+      - description: Phone number
+        in: path
+        name: phone_number
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Whatsapp master start integration handler
+      tags:
+      - whatsapp-master
+  /whatsapp-master/stop_integration/{phone_number}:
+    post:
+      consumes:
+      - application/json
+      description: Please consult whatsapp-master documentation.
+      parameters:
+      - description: Phone number
+        in: path
+        name: phone_number
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+          schema:
+            type: string
+      summary: Whatsapp master stop integration handler
+      tags:
+      - whatsapp-master
+  /whatsapp-master/worker/integration_count:
+    get:
+      consumes:
+      - application/json
+      description: Please consult whatsapp-master documentation.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Integrations count
+          schema:
+            $ref: '#/definitions/models.WhatsappIntegrationCountResponse'
+      summary: Whatsapp master get integrations count handler
+      tags:
+      - whatsapp-master
+swagger: "2.0"

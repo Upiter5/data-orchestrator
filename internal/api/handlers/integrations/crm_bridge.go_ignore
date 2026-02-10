@@ -1,0 +1,64 @@
+package handlers
+
+import (
+	models "data-orchestrator/internal/api/models/L1"
+	"data-orchestrator/internal/config"
+
+	"github.com/gin-gonic/gin"
+	"github.com/go-resty/resty/v2"
+)
+
+type CRMBridgeHandler struct {
+	Config *config.Config
+}
+
+func NewCRMBridgeHandler(config *config.Config) *CRMBridgeHandler {
+	return &CRMBridgeHandler{Config: config}
+}
+
+func (h *CRMBridgeHandler) CRMActionHandler() gin.HandlerFunc {
+	return ProxyHandler(func(req models.CRMActionRequest) (*models.CRMActionResponse, *resty.Response, error) {
+		service := L1Services.NewCRMBridgeService(h.Config)
+		return service.SendToCRM(req)
+	})
+}
+
+// CreateContactHandler - специфичный обработчик для создания контакта
+func (h *CRMBridgeHandler) CreateContactHandler() gin.HandlerFunc {
+	return ProxyHandler(func(req models.CRMActionRequest) (
+		*models.CRMActionResponse, *resty.Response, error,
+	) {
+		service := L1Services.NewCRMBridgeService(h.Config)
+		return service.CreateContact(req)
+	})
+}
+
+// UpdateDealHandler - специфичный обработчик для обновления сделки
+func (h *CRMBridgeHandler) UpdateDealHandler() gin.HandlerFunc {
+	return ProxyHandler(func(req models.CRMActionRequest) (
+		*models.CRMActionResponse, *resty.Response, error,
+	) {
+		service := L1Services.NewCRMBridgeService(h.Config)
+		return service.UpdateDeal(req)
+	})
+}
+
+// CreateLeadHandler - создание лида после звонка
+func (h *CRMBridgeHandler) CreateLeadHandler() gin.HandlerFunc {
+	return ProxyHandler(func(req models.CreateLeadRequest) (
+		*models.CreateLeadResponse, *resty.Response, error,
+	) {
+		service := L1Services.NewCRMBridgeService(h.Config)
+		return service.CreateLead(req)
+	})
+}
+
+// UpdateLeadHandler - обновление лида
+func (h *CRMBridgeHandler) UpdateLeadHandler() gin.HandlerFunc {
+	return ProxyHandler(func(req models.UpdateLeadRequest) (
+		*models.CreateLeadResponse, *resty.Response, error,
+	) {
+		service := L1Services.NewCRMBridgeService(h.Config)
+		return service.UpdateLead(req)
+	})
+}

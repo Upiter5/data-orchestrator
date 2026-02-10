@@ -1,0 +1,31 @@
+package models
+
+type CRMActionRequest struct {
+	IntegrationID  string                 `json:"integration_id"` uri:"integration_i"
+	Action         string                 `json:"action"`
+	EntityData     map[string]interface{} `json:"entity_data"`
+	ConversationID string                 `json:"conversation_id,omitempty"`
+}
+
+type CRMActionResponse struct {
+	Success  bool   `json:"success"`
+	EntityID string `json:"entity_id,omitempty"`
+	Error    string `json:"error,omitempty"`
+}
+
+type CreateLeadRequest struct {
+    // если нужно тащить user_id или integration_id в path/query:
+    UserID        string `json:"-" uri:"user_id"`
+    IntegrationID string `json:"-" uri:"integration_id"`
+
+    // тело, которое реально нужно твоему микросервису
+    Name    string `json:"name"`
+    Phone   string `json:"phone"`
+    Message string `json:"message"`
+    // любые доп. поля лида
+}
+
+type CreateLeadResponse struct {
+    LeadID string `json:"lead_id"`
+    Status string `json:"status"`
+}
